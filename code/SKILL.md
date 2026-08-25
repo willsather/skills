@@ -1,5 +1,5 @@
 ---
-name: code-style
+name: code
 description: Apply Will Sather's coding preferences when creating, editing, reviewing, or scaffolding code. Use for implementation work, refactors, project setup, code review, file naming, comments, and technology choices.
 ---
 
