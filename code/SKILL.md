@@ -57,6 +57,20 @@ Choose another tool when the user directs it, the repository already establishes
 - Make the smallest coherent change that solves the task.
 - Verify changed behavior with the most focused relevant check.
 
+## Git Workflow
+
+- Prefer a linear history: rebase rather than create merge commits.
+- Prefer amending the current local commit when refining the same logical changeset instead of stacking correction commits.
+- Do not amend a pushed or shared commit, force-push, or rewrite published history without explicit user approval.
+- Before rebasing, fetch the latest remote state and inspect the status, branch relationship, commits, and working tree.
+- Preserve uncommitted work before rebasing; do not reset, discard, or overwrite it.
+- Treat both branches as required input. Never resolve a conflict by blindly choosing `ours` or `theirs`, and never drop a commit merely because its patch conflicts or appears duplicated.
+- Resolve conflicts by understanding both intentions and combining them into one coherent, working changeset.
+- When the same behavior changed on both branches, retain every compatible requirement and deliberately reconcile incompatible behavior rather than silently favoring one side.
+- After rebasing, compare the result with both pre-rebase branch tips or ranges, inspect the resulting diff and commit list, and verify that no intended change disappeared.
+- Run focused tests or checks for the combined result before considering the rebase complete.
+- If intent is unclear or preserving both changes requires a product decision, stop and ask rather than guessing.
+
 ## Conflict Order
 
 Use this order when instructions conflict:
