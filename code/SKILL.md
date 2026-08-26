@@ -71,6 +71,34 @@ Choose another tool when the user directs it, the repository already establishes
 - Run focused tests or checks for the combined result before considering the rebase complete.
 - If intent is unclear or preserving both changes requires a product decision, stop and ask rather than guessing.
 
+### Commit Messages
+
+Every commit created or amended must use exactly this subject format:
+
+```text
+feat|chore|fix|docs|ci(scope): brief lowercase description
+```
+
+- Use only `feat`, `chore`, `fix`, `docs`, or `ci` as the type.
+- Include a concise scope in parentheses when one is useful. Prefer the affected app, package, or clear area, such as `dashboard`, `api`, `slack`, or `code`.
+- Omit the scope entirely when no useful scope exists: `fix: handle missing token`.
+- Write the description in lowercase, keep it brief and imperative, and do not end it with punctuation.
+- Keep the subject on one line.
+- Do not add `Co-authored-by` trailers or any other agent, assistant, model, or tool attribution to the subject or body.
+- Remove agent attribution when amending an existing local commit.
+- Preserve human-authored trailers only when they are intentional and required.
+- Before completing a commit or amend, inspect the final message and verify that it follows this format.
+
+Examples:
+
+```text
+feat(dashboard): improve function settings layout
+fix(api): preserve token during refresh
+docs(code): add rebase workflow
+chore: update dependencies
+ci(web): run typecheck before deploy
+```
+
 ### Active Rebase Conflicts
 
 When asked to help during an active rebase, assume the goal is to incorporate the latest base-branch changes into the feature branch while preserving the feature branch's intended outcome as one working changeset.
