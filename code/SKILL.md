@@ -1,6 +1,6 @@
 ---
 name: code
-description: Apply Will Sather's coding preferences when creating, editing, reviewing, or scaffolding code. Use for implementation work, refactors, project setup, code review, file naming, comments, and technology choices.
+description: Apply Will Sather's coding and Git preferences when creating, editing, reviewing, scaffolding, or rebasing code. Use for implementation work, refactors, project setup, code review, file naming, comments, technology choices, active rebase conflicts, and incorporating main into a feature branch.
 ---
 
 # Code Style
@@ -70,6 +70,32 @@ Choose another tool when the user directs it, the repository already establishes
 - After rebasing, compare the result with both pre-rebase branch tips or ranges, inspect the resulting diff and commit list, and verify that no intended change disappeared.
 - Run focused tests or checks for the combined result before considering the rebase complete.
 - If intent is unclear or preserving both changes requires a product decision, stop and ask rather than guessing.
+
+### Active Rebase Conflicts
+
+When asked to help during an active rebase, assume the goal is to incorporate the latest base-branch changes into the feature branch while preserving the feature branch's intended outcome as one working changeset.
+
+1. Confirm a rebase is active and inspect its current step, conflicted files, todo state, current patch, branch reflog, and relevant pre-rebase commits. Do not start another rebase.
+2. Infer and state the feature branch's responsibility from the user's description, its commits, and its diff against the original base. Use that intent as the invariant to preserve.
+3. Inspect what changed on the base branch, usually `main`, in every conflicted area. Treat those changes as intentional upstream evolution, not disposable noise.
+4. Resolve each conflict semantically: begin from the updated base behavior, then adapt and reapply the feature work so it remains representative of its stated goal.
+5. Preserve compatible changes from both sides. Update the feature implementation when upstream refactors, APIs, components, naming, or structure make its old patch stale.
+6. Do not blindly use `git checkout --ours`, `git checkout --theirs`, or a strategy option. During a rebase those labels can be counterintuitive; inspect the actual stages and content instead.
+7. Stage only files whose conflicts are fully resolved. Check for conflict markers and review the staged diff before continuing.
+8. Continue the existing rebase. Amend the commit currently being replayed when the resolution belongs to that logical commit; do not create an unrelated fixup commit. Preserve the intended commit message unless changing it is necessary.
+9. Repeat this process for later conflicts, reevaluating against the same branch intent and accumulated upstream behavior.
+10. After the rebase, compare the final branch with the original feature tip and updated base, inspect the range diff or equivalent commit/diff views, and run focused checks for the affected behavior.
+11. Do not push. Leave the rebased branch local for the user to inspect unless they explicitly ask to push.
+
+In the final response:
+
+- state whether the rebase completed or where it remains paused
+- list the conflicted files and summarize what each side changed
+- explain the resolution decision for each conflict
+- identify which commit was amended or replayed
+- report verification commands and results
+- confirm that nothing was pushed
+- call out any behavior that remains uncertain or needs manual review
 
 ## Conflict Order
 

@@ -6,7 +6,7 @@ Personal agent skills maintained by Will Sather.
 
 ### code
 
-Applies Will's defaults for comments, file names, implementation style, and technology choices.
+Applies Will's defaults for comments, file names, implementation style, technology choices, and conflict-safe rebases.
 
 Install globally for all supported agents:
 
