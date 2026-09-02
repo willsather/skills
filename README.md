@@ -8,13 +8,19 @@ Personal agent skills maintained by Will Sather.
 
 Applies Will's defaults for comments, file names, implementation style, technology choices, and conflict-safe rebases.
 
-Install globally for all supported agents:
-
 ```sh
 npx skills add willsather/skills@code -g -y
 ```
 
-Or inspect the skill before installing:
+### research
+
+Conducts source-backed customer, technical, competitive, TCO, and market research, then preserves reusable outputs in `~/research`.
+
+```sh
+npx skills add willsather/skills@research -g -y
+```
+
+Inspect the available skills before installing:
 
 ```sh
 npx skills add willsather/skills --list
