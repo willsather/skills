@@ -14,7 +14,7 @@ npx skills add willsather/skills@code -g -y
 
 ### research
 
-Conducts source-backed customer, technical, competitive, TCO, and market research, then preserves reusable outputs in `~/research`.
+Finds, organizes, synthesizes, and preserves reusable information for both work and personal research in `~/research`.
 
 ```sh
 npx skills add willsather/skills@research -g -y
